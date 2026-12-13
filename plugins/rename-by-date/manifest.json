@@ -1,0 +1,18 @@
+{
+  "id": "rename-by-date",
+  "name": "按拍摄日期改名",
+  "description": "把文件夹里的图片按拍摄日期改成 20240501_102030.jpg 这样的名字：先预览，确认后再改；重名加序号，从不覆盖。",
+  "names": {
+    "en": "Rename by date taken"
+  },
+  "descriptions": {
+    "en": "Renames the pictures in a folder by the date they were taken, like 20240501_102030.jpg: preview first, then rename; a clash gets a number, nothing is overwritten."
+  },
+  "author": "Lumen",
+  "version": "1.0.1",
+  "license": "MIT",
+  "permissions": [
+    "read-files",
+    "change-files"
+  ]
+}

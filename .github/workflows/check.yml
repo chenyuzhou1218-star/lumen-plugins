@@ -1,0 +1,45 @@
+# Every pull request: each plugin runs on its own sample, its manifest is checked and its code is scanned (tools/check.py).
+# On main: the same, then index.json is rebuilt from what passed and committed back. pull_request (not pull_request_target):
+# a submitted plugin runs without this repository's secrets and with a read-only token.
+name: check plugins
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow pytest
+      - run: python tools/check.py
+      - run: python -m pytest tests -q
+
+  index:
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python tools/check.py --index
+      - name: commit index.json when it changed
+        run: |
+          git config user.name "lumen-plugins index"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.json
+          if ! git diff --cached --quiet; then git commit -m "index.json from the merged plugins" && git push; fi

@@ -1,0 +1,17 @@
+{
+  "id": "count-kinds",
+  "name": "文件类型统计",
+  "description": "数一数文件夹里每种文件有几个、占多大，做成表格和 CSV。只读，不改任何文件。",
+  "names": {
+    "en": "File types"
+  },
+  "descriptions": {
+    "en": "Counts how many files of each type a folder holds and how much room they take, as a table and a CSV. Reads only."
+  },
+  "author": "Lumen",
+  "version": "1.0.0",
+  "license": "MIT",
+  "permissions": [
+    "read-files"
+  ]
+}

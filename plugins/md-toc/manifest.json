@@ -1,0 +1,17 @@
+{
+  "id": "md-toc",
+  "name": "Markdown 目录",
+  "description": "读一个 Markdown 文件的标题，做出开头带目录的新文件；代码块里的 # 不算标题，原文件不动。",
+  "names": {
+    "en": "Markdown contents"
+  },
+  "descriptions": {
+    "en": "Reads the headings of a Markdown file and makes a new copy with a table of contents at the top; # inside code blocks is skipped, the original is left alone."
+  },
+  "author": "Lumen",
+  "version": "1.0.0",
+  "license": "MIT",
+  "permissions": [
+    "read-files"
+  ]
+}
